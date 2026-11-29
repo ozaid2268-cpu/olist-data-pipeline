@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+
+# Ignorer les données
+data/
+*.csv
+*.parquet
+*.xls
