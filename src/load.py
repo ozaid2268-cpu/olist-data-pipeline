@@ -40,6 +40,7 @@ if __name__ == "__main__":
     SILVER_DIR = os.path.join(BASE_DIR, "data", "silver")
     
     # URL de connexion (le port est 5434, comme défini dans ton docker-compose)
-    DB_URL = "postgresql+psycopg2://olist_user11:olist11_password@localhost:5434/olist_dbz"
+    import os
+    DB_URL = os.environ.get("DB_URL", "postgresql+psycopg2://olist_user11:olist11_password@localhost:5434/olist_dbz")
     
     load_data(SILVER_DIR, DB_URL)
