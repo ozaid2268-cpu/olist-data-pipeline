@@ -3,7 +3,6 @@
 ## 📖 Présentation du projet
 Ce projet est un pipeline ETL (Extract, Transform, Load) complet de bout en bout. Il ingère des données brutes issues du dataset public **Olist** (e-commerce brésilien), les nettoie, les modélise en schéma en étoile (Star Schema), et les charge dans un Data Warehouse PostgreSQL. Les données sont ensuite visualisées via **Power BI**.
 
------------------------------------------------------------------
 ## 🏗️ Architecture du Pipeline
 
 ```text
@@ -17,10 +16,8 @@ Ce projet est un pipeline ETL (Extract, Transform, Load) complet de bout en bout
     ↓ (Visualisation)
 [Dashboard Power BI]
 
----------------------------------------------------------
-
-## 🛠️ Technologies utilisées
-
+-------------------------------------------------------------------
+🛠️ Technologies utilisées
 Langage : Python 3.9 (Pandas, Numpy)
 
 Stockage / Data Lake : Fichiers Parquet (Bronze / Silver / Gold)
@@ -33,8 +30,8 @@ Visualisation : Power BI
 
 Versioning : Git & GitHub
 
-------------------------------------------------------------------
-Structure du projet:
+📂 Structure du projet
+text
 ├── data/                  # (Ignoré par Git) Contient les données brutes et transformées
 │   ├── bronze/            # Fichiers CSV et Parquet bruts
 │   └── silver/            # Fichiers Parquet nettoyés (Modèle en étoile)
@@ -46,3 +43,56 @@ Structure du projet:
 │   └── docker-compose.yml # Définit PostgreSQL, Adminer et le pipeline
 ├── .gitignore
 └── README.md
+🚀 Comment lancer le projet ?
+1. Prérequis
+Docker Desktop installé et lancé.
+
+Python 3.9+ (optionnel, si vous voulez exécuter les scripts localement).
+
+Power BI Desktop (pour la visualisation).
+
+2. Télécharger les données brutes
+Les données n'étant pas versionnées sur GitHub (bonne pratique), vous devez télécharger le dataset Olist sur Kaggle.
+Une fois téléchargés, placez les 9 fichiers .csv dans le dossier : data/bronze/.
+
+3. Lancer l'infrastructure Docker
+Ouvrez un terminal, placez-vous dans le dossier docker et lancez les conteneurs (PostgreSQL, Adminer, et le pipeline) :
+
+bash
+cd docker
+docker-compose up -d
+4. Exécuter le pipeline ETL
+Toujours dans le dossier docker, lancez le script d'orchestration qui va exécuter l'extraction, le nettoyage et le chargement :
+
+bash
+docker-compose up olist_pipeline
+(Attendez que le message --- PIPELINE TERMINE AVEC SUCCES --- apparaisse).
+
+5. Se connecter au Data Warehouse (Power BI)
+Ouvrez Power BI Desktop.
+
+Cliquez sur Obtenir les données > Base de données PostgreSQL.
+
+Remplissez les champs :
+
+Serveur : localhost:5434
+
+Base de données : olist_dbz
+
+Nom d'utilisateur : olist_user11
+
+Mot de passe : olist11_password
+
+📊 Modèle de données (Star Schema)
+Le Data Warehouse est modélisé avec :
+
+2 Tables de Faits : fact_orders (commandes), fact_order_items (articles).
+
+4 Tables de Dimensions : dim_customers, dim_products, dim_sellers, dim_dates.
+
+📈 Résultats et KPIs
+Analyse du Chiffre d'Affaires global et par État brésilien.
+
+Suivi de l'évolution des ventes dans le temps.
+
+Calcul du panier moyen et des délais de livraison.
