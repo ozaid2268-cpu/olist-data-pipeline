@@ -5,17 +5,47 @@ Ce projet est un pipeline ETL (Extract, Transform, Load) complet de bout en bout
 
 ## 🏗️ Architecture du Pipeline
 
-```text
-[CSV Bruts] 
-    ↓ (Extraction)
-[Bucket Bronze] -> Fichiers Parquet
-    ↓ (Nettoyage & Modélisation Pandas)
-[Bucket Silver] -> Tables de Faits & Dimensions
-    ↓ (Chargement SQLAlchemy)
-[Data Warehouse PostgreSQL (Docker)] 
-    ↓ (Visualisation)
-[Dashboard Power BI]
+```mermaid
+graph LR
+    %% --- PHASE 1 : JUPYTERLAB ---
+    subgraph JupyterLab [Environnement JupyterLab]
+        A[Données brutes .csv] --> B[Data Profiling]
+        B --> C[Nettoyage exploratoire]
+        C --> D[Modèle en étoile .csv]
+    end
 
+    %% --- PHASES 3+ : VS CODE ---
+    subgraph VSCode [Environnement VS Code + Terminal]
+        D --> E[src/extract.py]
+        E --> F[(Fichiers .parquet\n/data/bronze)]
+        F --> G[src/clean.py]
+        G --> H[(Fichiers .parquet\n/data/silver)]
+        H --> I[src/load.py]
+    end
+
+    %% --- PHASE 6-8 : DOCKER ---
+    subgraph Docker [Environnement Docker Desktop]
+        I --> J[(PostgreSQL Container)]
+        J --> K[Adminer Container]
+        
+        L[olist_pipeline Container] -.->|Exécute| E
+        L -.->|Exécute| G
+        L -.->|Exécute| I
+    end
+
+    %% --- PHASE 9 & 10 : POWER BI & GITHUB ---
+    subgraph Outputs [Visualisation & Publication]
+        J --> M[Dashboard Power BI]
+        N[Git Push] --> O[README.md / GitHub]
+    end
+
+    %% --- STYLES ---
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style M fill:#bbf,stroke:#333,stroke-width:2px
+    style O fill:#bfb,stroke:#333,stroke-width:2px
+    style F fill:#eee,stroke:#999,stroke-dasharray: 5 5
+    style H fill:#eee,stroke:#999,stroke-dasharray: 5 5
+    style J fill:#eee,stroke:#999,stroke-dasharray: 5 5
 -------------------------------------------------------------------
 🛠️ Technologies utilisées
 Langage : Python 3.9 (Pandas, Numpy)
