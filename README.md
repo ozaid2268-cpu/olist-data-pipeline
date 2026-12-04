@@ -4,7 +4,6 @@
 Ce projet est un pipeline ETL (Extract, Transform, Load) complet de bout en bout. Il ingère des données brutes issues du dataset public **Olist** (e-commerce brésilien), les nettoie, les modélise en schéma en étoile (Star Schema), et les charge dans un Data Warehouse PostgreSQL. Les données sont ensuite visualisées via **Power BI**.
 
 ## 🏗️ Architecture du Pipeline
-
 ```mermaid
 graph LR
     %% --- PHASE 1 : JUPYTERLAB ---
@@ -17,9 +16,9 @@ graph LR
     %% --- PHASES 3+ : VS CODE ---
     subgraph VSCode [Environnement VS Code + Terminal]
         D --> E[src/extract.py]
-        E --> F[(Fichiers .parquet\n/data/bronze)]
+        E --> F[(Fichiers .parquet\ndata/bronze)]
         F --> G[src/clean.py]
-        G --> H[(Fichiers .parquet\n/data/silver)]
+        G --> H[(Fichiers .parquet\ndata/silver)]
         H --> I[src/load.py]
     end
 
@@ -39,13 +38,14 @@ graph LR
         N[Git Push] --> O[README.md / GitHub]
     end
 
-    %% --- STYLES ---
-    style A fill:#f9f,stroke:#333,stroke-width:2px
-    style M fill:#bbf,stroke:#333,stroke-width:2px
-    style O fill:#bfb,stroke:#333,stroke-width:2px
-    style F fill:#eee,stroke:#999,stroke-dasharray: 5 5
-    style H fill:#eee,stroke:#999,stroke-dasharray: 5 5
-    style J fill:#eee,stroke:#999,stroke-dasharray: 5 5
+    %% --- STYLES (Corrigés pour GitHub) ---
+    style A fill:#f9f,stroke:#333,stroke-width:2px;
+    style M fill:#bbf,stroke:#333,stroke-width:2px;
+    style O fill:#bfb,stroke:#333,stroke-width:2px;
+    style F fill:#eee,stroke:#999;
+    style H fill:#eee,stroke:#999;
+    style J fill:#eee,stroke:#999;
+
 -------------------------------------------------------------------
 🛠️ Technologies utilisées
 Langage : Python 3.9 (Pandas, Numpy)
