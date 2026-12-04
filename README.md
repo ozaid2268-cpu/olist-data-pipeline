@@ -70,12 +70,16 @@ Remplissez les champs :
 
 **Mot de passe** : olist11_password
 
-📊 Modèle de données (Star Schema)
-Le Data Warehouse est modélisé avec :
+## 📊 Modèle de données (Star Schema)
 
-2 **Tables de Faits** : fact_orders (commandes), fact_order_items (articles).
+Le Data Warehouse PostgreSQL est modélisé en schéma en étoile :
 
-4 **Tables de Dimensions** : dim_customers, dim_products, dim_sellers, dim_dates.
+- **2 tables de faits** : `fact_orders` (commandes), `fact_order_items` (articles)
+- **4 tables de dimensions** : `dim_customers`, `dim_products`, `dim_sellers`, `dim_dates`
+
+![Modèle de données Power BI](ouii)
+
+*Vue du modèle dans Power BI Desktop : relations de type un-à-plusieurs (1:*) entre les dimensions et les tables de faits.*
 
 ## 📈 Résultats et KPIs
 
