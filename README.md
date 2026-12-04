@@ -62,24 +62,37 @@ Cliquez sur Obtenir les données > Base de données PostgreSQL.
 
 Remplissez les champs :
 
-Serveur : localhost:5434
+**Serveur** : localhost:5434
 
-Base de données : olist_dbz
+**Base de données** : olist_dbz
 
-Nom d'utilisateur : olist_user11
+**Nom d'utilisateur** : olist_user11
 
-Mot de passe : olist11_password
+**Mot de passe** : olist11_password
 
 📊 Modèle de données (Star Schema)
 Le Data Warehouse est modélisé avec :
 
-2 Tables de Faits : fact_orders (commandes), fact_order_items (articles).
+2 **Tables de Faits** : fact_orders (commandes), fact_order_items (articles).
 
-4 Tables de Dimensions : dim_customers, dim_products, dim_sellers, dim_dates.
+4 **Tables de Dimensions** : dim_customers, dim_products, dim_sellers, dim_dates.
 
-📈 Résultats et KPIs
-Analyse du Chiffre d'Affaires global et par État brésilien.
+## 📈 Résultats et KPIs
 
-Suivi de l'évolution des ventes dans le temps.
+Le dashboard Power BI, connecté au Data Warehouse PostgreSQL, présente les indicateurs suivants :
 
-Calcul du panier moyen et des délais de livraison.
+| KPI | Valeur |
+|---|---|
+| 📦 Total des commandes | **99 441** |
+| 💰 Chiffre d'affaires (somme des prix des articles) | **13,59 M R$** |
+| 🛒 Panier moyen | **136,68 R$** |
+| 🚚 Délai de livraison moyen | **12,5 jours** |
+| ⭐ Note moyenne des avis clients | **4,09 / 5** |
+
+### Analyses disponibles
+- **Statut des commandes** : 97,02 % des commandes sont livrées (96,48 K sur 99,44 K).
+- **Répartition géographique** : carte du Brésil du chiffre d'affaires par État.
+- **Catégories de produits** : classement des catégories par chiffre d'affaires.
+- **Évolution temporelle** : suivi du chiffre d'affaires par mois et par année.
+
+![Dashboard Power BI](docs/dashboard.png)
