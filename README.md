@@ -6,7 +6,7 @@ Ce projet est un pipeline ETL (Extract, Transform, Load) complet de bout en bout
 ## 🏗️ Architecture du Pipeline
 Voici le schéma global de mon architecture :
 
-![Architecture du Pipeline]()
+![Architecture du Pipeline](https://github.com/ozaid2268-cpu/olist-data-pipeline/blob/main/Olist_Architecture.png?raw=true)
 
 -------------------------------------------------------------------
 🛠️ Technologies utilisées
