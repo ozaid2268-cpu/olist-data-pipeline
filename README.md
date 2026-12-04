@@ -17,8 +17,9 @@ Voici le schéma global de mon architecture :
 - **Visualisation** : Power BI Desktop
 - **Versioning** : Git & GitHub
 
-📂 Structure du projet
-text
+## 📂 Structure du projet
+
+```text
 ├── data/                  # (Ignoré par Git) Contient les données brutes et transformées
 │   ├── bronze/            # Fichiers CSV et Parquet bruts
 │   └── silver/            # Fichiers Parquet nettoyés (Modèle en étoile)
@@ -30,45 +31,44 @@ text
 │   └── docker-compose.yml # Définit PostgreSQL, Adminer et le pipeline
 ├── .gitignore
 └── README.md
-🚀 Comment lancer le projet ?
-1. Prérequis
-Docker Desktop installé et lancé.
+```
 
-Python 3.9+ (optionnel, si vous voulez exécuter les scripts localement).
+## 🚀 Comment lancer le projet ?
 
-Power BI Desktop (pour la visualisation).
+### 1. Prérequis
+- **Docker Desktop** installé et lancé.
+- **Python 3.9+** (optionnel, si vous voulez exécuter les scripts localement).
+- **Power BI Desktop** (pour la visualisation).
 
-2. Télécharger les données brutes
-Les données n'étant pas versionnées sur GitHub (bonne pratique), vous devez télécharger le dataset Olist sur Kaggle.
-Une fois téléchargés, placez les 9 fichiers .csv dans le dossier : data/bronze/.
+### 2. Télécharger les données brutes
+Les données n'étant pas versionnées sur GitHub (bonne pratique), vous devez télécharger le dataset Olist sur **Kaggle**.
+Une fois téléchargés, placez les 9 fichiers `.csv` dans le dossier : `data/bronze/`.
 
-3. Lancer l'infrastructure Docker
-Ouvrez un terminal, placez-vous dans le dossier docker et lancez les conteneurs (PostgreSQL, Adminer, et le pipeline) :
+### 3. Lancer l'infrastructure Docker
+Ouvrez un terminal, placez-vous dans le dossier `docker` et lancez les conteneurs (PostgreSQL, Adminer, et le pipeline) :
 
-bash
+```bash
 cd docker
 docker-compose up -d
-4. Exécuter le pipeline ETL
-Toujours dans le dossier docker, lancez le script d'orchestration qui va exécuter l'extraction, le nettoyage et le chargement :
+```
 
-bash
+### 4. Exécuter le pipeline ETL
+Toujours dans le dossier `docker`, lancez le script d'orchestration qui va exécuter l'extraction, le nettoyage et le chargement :
+
+```bash
 docker-compose up olist_pipeline
-(Attendez que le message --- PIPELINE TERMINE AVEC SUCCES --- apparaisse).
+```
 
-5. Se connecter au Data Warehouse (Power BI)
-Ouvrez Power BI Desktop.
+*(Attendez que le message `--- PIPELINE TERMINE AVEC SUCCES ---` apparaisse).*
 
-Cliquez sur Obtenir les données > Base de données PostgreSQL.
-
-Remplissez les champs :
-
-**Serveur** : localhost:5434
-
-**Base de données** : olist_dbz
-
-**Nom d'utilisateur** : olist_user11
-
-**Mot de passe** : olist11_password
+### 5. Se connecter au Data Warehouse (Power BI)
+1. Ouvrez **Power BI Desktop**.
+2. Cliquez sur **Obtenir les données > Base de données PostgreSQL**.
+3. Remplissez les champs :
+   - **Serveur** : `localhost:5434`
+   - **Base de données** : `olist_dbz`
+   - **Nom d'utilisateur** : `olist_user11`
+   - **Mot de passe** : `olist11_password`
 
 ## 📊 Modèle de données (Star Schema)
 
