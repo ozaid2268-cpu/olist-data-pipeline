@@ -77,7 +77,7 @@ Le Data Warehouse PostgreSQL est modélisé en schéma en étoile :
 - **2 tables de faits** : `fact_orders` (commandes), `fact_order_items` (articles)
 - **4 tables de dimensions** : `dim_customers`, `dim_products`, `dim_sellers`, `dim_dates`
 
-![Modèle de données Power BI](ouii)
+![Modèle de données Power BI](https://github.com/ozaid2268-cpu/olist-data-pipeline/blob/main/Modele_schema.png?raw=true)
 
 *Vue du modèle dans Power BI Desktop : relations de type un-à-plusieurs (1:*) entre les dimensions et les tables de faits.*
 
