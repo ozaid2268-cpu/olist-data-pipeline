@@ -4,39 +4,9 @@
 Ce projet est un pipeline ETL (Extract, Transform, Load) complet de bout en bout. Il ingère des données brutes issues du dataset public **Olist** (e-commerce brésilien), les nettoie, les modélise en schéma en étoile (Star Schema), et les charge dans un Data Warehouse PostgreSQL. Les données sont ensuite visualisées via **Power BI**.
 
 ## 🏗️ Architecture du Pipeline
-```mermaid
-graph LR
-    %% --- PHASE 1 : JUPYTERLAB ---
-    subgraph JupyterLab [Environnement JupyterLab]
-        A[Données brutes .csv] --> B[Data Profiling]
-        B --> C[Nettoyage exploratoire]
-        C --> D[Modèle en étoile .csv]
-    end
+Voici le schéma global de mon architecture :
 
-    %% --- PHASES 3+ : VS CODE ---
-    subgraph VSCode [Environnement VS Code + Terminal]
-        D --> E[src/extract.py]
-        E --> F[(Fichiers .parquet - data/bronze)]
-        F --> G[src/clean.py]
-        G --> H[(Fichiers .parquet - data/silver)]
-        H --> I[src/load.py]
-    end
-
-    %% --- PHASE 6-8 : DOCKER ---
-    subgraph Docker [Environnement Docker Desktop]
-        I --> J[(PostgreSQL Container)]
-        J --> K[Adminer Container]
-        
-        L[olist_pipeline Container] -.->|Exécute| E
-        L -.->|Exécute| G
-        L -.->|Exécute| I
-    end
-
-    %% --- PHASE 9 & 10 : POWER BI & GITHUB ---
-    subgraph Outputs [Visualisation & Publication]
-        J --> M[Dashboard Power BI]
-        N[Git Push] --> O[README.md / GitHub]
-    end
+![Architecture du Pipeline]()
 
 -------------------------------------------------------------------
 🛠️ Technologies utilisées
