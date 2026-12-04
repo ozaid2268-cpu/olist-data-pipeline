@@ -95,4 +95,4 @@ Le dashboard Power BI, connecté au Data Warehouse PostgreSQL, présente les ind
 - **Catégories de produits** : classement des catégories par chiffre d'affaires.
 - **Évolution temporelle** : suivi du chiffre d'affaires par mois et par année.
 
-![Dashboard Power BI](docs/dashboard.png)
+![Dashboard Power BI](https://github.com/ozaid2268-cpu/olist-data-pipeline/blob/main/dashboard_Olist_buss.png?raw=true)
