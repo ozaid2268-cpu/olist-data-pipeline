@@ -9,18 +9,13 @@ Voici le schéma global de mon architecture :
 ![Architecture du Pipeline](https://github.com/ozaid2268-cpu/olist-data-pipeline/blob/main/Olist_Architecture.png?raw=true)
 
 -------------------------------------------------------------------
-🛠️ Technologies utilisées
-Langage : Python 3.9 (Pandas, Numpy)
-
-Stockage / Data Lake : Fichiers Parquet (Bronze / Silver / Gold)
-
-Base de données : PostgreSQL 15 (via Docker)
-
-Orchestration : Docker Compose
-
-Visualisation : Power BI
-
-Versioning : Git & GitHub
+## 🛠️ Technologies utilisées
+- **Langage** : Python (Pandas, NumPy, PyArrow)
+- **Bronze / Silver** : fichiers Parquet
+- **Gold** : Data Warehouse PostgreSQL 15 (schéma en étoile)
+- **Infrastructure et orchestration** : Docker Compose (exécution séquentielle `extract → clean → load`)
+- **Visualisation** : Power BI Desktop
+- **Versioning** : Git & GitHub
 
 📂 Structure du projet
 text
