@@ -16,9 +16,9 @@ graph LR
     %% --- PHASES 3+ : VS CODE ---
     subgraph VSCode [Environnement VS Code + Terminal]
         D --> E[src/extract.py]
-        E --> F[(Fichiers .parquet\ndata/bronze)]
+        E --> F[(Fichiers .parquet - data/bronze)]
         F --> G[src/clean.py]
-        G --> H[(Fichiers .parquet\ndata/silver)]
+        G --> H[(Fichiers .parquet - data/silver)]
         H --> I[src/load.py]
     end
 
@@ -37,14 +37,6 @@ graph LR
         J --> M[Dashboard Power BI]
         N[Git Push] --> O[README.md / GitHub]
     end
-
-    %% --- STYLES (Corrigés pour GitHub) ---
-    style A fill:#f9f,stroke:#333,stroke-width:2px;
-    style M fill:#bbf,stroke:#333,stroke-width:2px;
-    style O fill:#bfb,stroke:#333,stroke-width:2px;
-    style F fill:#eee,stroke:#999;
-    style H fill:#eee,stroke:#999;
-    style J fill:#eee,stroke:#999;
 
 -------------------------------------------------------------------
 🛠️ Technologies utilisées
